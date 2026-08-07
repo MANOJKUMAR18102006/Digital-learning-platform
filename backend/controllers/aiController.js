@@ -283,7 +283,7 @@ export const explainConcept = async (req, res, next) => {
         });
 
     } catch (error) {
-        console.error("❌ Explain Error:", error);
+        console.error("Explain Error:", error);
         next(error);
     }
 };

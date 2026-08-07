@@ -321,7 +321,9 @@ Instructions:
 2. Provide a breakdown of topic-wise accuracy if multiple topics are present.
 3. Identify improvement trends or areas of struggle.
 4. Suggest 2-3 specific actions the student should take next.
-5. Format the output in high-quality Markdown with a "Productivity Score" card at the top.
+5. Format the output in high-quality Markdown ONLY. Do NOT use any HTML tags.
+6. Show the Productivity Score at the top using this exact Markdown format:
+## Productivity Score: [score]/100
 
 Analysis Report:`;
 

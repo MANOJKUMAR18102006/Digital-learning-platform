@@ -10,12 +10,8 @@ const NotificationDropdown = () => {
     const dropdownRef = useRef(null);
 
     const fetchNotifications = async () => {
-        try {
-            const response = await axiosInstance.get(API_PATHS.NOTIFICATIONS.GET_ALL);
-            setNotifications(response.data.data);
-        } catch (error) {
-            console.error('Failed to fetch notifications');
-        }
+        // Notifications API not implemented yet
+        setNotifications([]);
     };
 
     useEffect(() => {
@@ -35,12 +31,7 @@ const NotificationDropdown = () => {
     }, []);
 
     const handleMarkAsRead = async () => {
-        try {
-            await axiosInstance.put(API_PATHS.NOTIFICATIONS.MARK_READ);
-            setNotifications(notifications.map(n => ({ ...n, isRead: true })));
-        } catch (error) {
-            console.error('Failed to mark as read');
-        }
+        setNotifications(notifications.map(n => ({ ...n, isRead: true })));
     };
 
     const unreadCount = notifications.filter(n => !n.isRead).length;
