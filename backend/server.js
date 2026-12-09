@@ -40,6 +40,13 @@ app.use('/api/quizzes', quizRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/notifications', notificationRoutes);
 
+app.get('/', (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: 'Backend is running',
+    });
+});
+
 app.use((req, res) => {
     res.status(404).json({
         success: false,
