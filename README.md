@@ -70,3 +70,4 @@ The backend exposes these protected and public routes:
 - Document uploads are stored under `backend/uploads/documents`.
 - Most application routes require a valid JWT in the `Authorization` header.
 - The frontend attaches the token automatically from local storage.
+- For separate frontend and backend deployments, set `VITE_API_BASE_URL` in the frontend build environment to the backend's origin (for example, `https://api.example.com`, without a trailing `/api`). Vite embeds this value at build time, so rebuild and redeploy the frontend after changing it. If it is unset, API requests use the frontend's own origin.

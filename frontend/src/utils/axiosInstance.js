@@ -33,6 +33,28 @@ axiosInstance.interceptors.response.use(
     },
     (error) => {
         if (error.response) {
+            const data = error.response.data;
+            if (data && typeof data === "object" && !Array.isArray(data)) {
+                const getMessage = (value) => {
+                    if (typeof value === "string") return value;
+                    if (value && typeof value === "object") {
+                        if (typeof value.message === "string") return value.message;
+                        if (typeof value.error === "string") return value.error;
+                    }
+                    return undefined;
+                };
+
+                error.response.data = {
+                    ...data,
+                    ...(data.error && typeof data.error === "object"
+                        ? { error: getMessage(data.error) || "Request failed" }
+                        : {}),
+                    ...(data.message && typeof data.message === "object"
+                        ? { message: getMessage(data.message) || "Request failed" }
+                        : {}),
+                };
+            }
+
             if (error.response.status === 500) {
                 console.error("Server error. Please try again later.");
             } else if (error.code === "ECONNABORTED") {
